@@ -1,0 +1,82 @@
+<html>
+<head>
+<title>Eman Cake Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{ background:#fff0f5; font-family:Arial; margin:0; text-align:center; }
+.top{ background:#ff4d6d; color:white; padding:30px 10px; }
+.top button{ background:white; color:#ff4d6d; border:none; padding:10px 20px; border-radius:20px; font-weight:bold; }
+.card{ background:white; width:88%; margin:15px auto; padding:15px; border-radius:15px; box-shadow:0 0 10px #ddd; }
+.card img{ width:100%; border-radius:15px; height:200px; object-fit:cover; }
+button{ background:#ff4d6d; color:white; border:none; padding:10px 20px; border-radius:10px; font-size:15px; }
+input{ padding:10px; width:80%; border-radius:10px; border:1px solid #ddd; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>🍰 Eman Cake Shop 🍰</h1>
+  <p>Taza, Mazedar aur Pyare Cakes - Lahore</p>
+  <button onclick="neecheJao()">Cake Dekho 👇</button>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400">
+  <h3>Chocolate Cake</h3>
+  <p>Bohat mazedar chocolate wala!</p>
+  <p><b>Rs. 1500</b></p>
+  <button onclick="addKaro('Chocolate Cake', 1500)">Add +</button>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400">
+  <h3>Strawberry Cake</h3>
+  <p>Fresh strawberry aur cream wala!</p>
+  <p><b>Rs. 1800</b></p>
+  <button onclick="addKaro('Strawberry Cake', 1800)">Add +</button>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400">
+  <h3>Vanilla Cake</h3>
+  <p>Soft aur meetha vanilla cake!</p>
+  <p><b>Rs. 1200</b></p>
+  <button onclick="addKaro('Vanilla Cake', 1200)">Add +</button>
+</div>
+
+<div class="card" id="order">
+  <h2>🛒 Tumhara Order</h2>
+  <p id="list">Abhi kuch nahi hai...</p>
+  <h3 id="total">Total: Rs. 0</h3>
+  <input type="text" id="naam" placeholder="Apna Naam Likho">
+  <br><br>
+  <button onclick="orderKaro()">Order Pakka Karo ✅</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+let total = 0;
+let cheezein = "";
+function addKaro(naam, price){
+  total = total + price;
+  cheezein = cheezein + naam + " - Rs." + price + "<br>";
+  document.getElementById("list").innerHTML = cheezein;
+  document.getElementById("total").innerHTML = "Total: Rs. " + total;
+}
+function orderKaro(){
+  let naam = document.getElementById("naam").value;
+  if(naam == ""){
+    alert("Pehle apna naam likho!");
+  } else if(total == 0){
+    alert("Pehle koi cake Add karo!");
+  } else {
+    document.getElementById("msg").innerHTML = "Shukriya " + naam + "! ❤️ Tumhara Rs." + total + " wala order mil gaya hai!";
+  }
+}
+function neecheJao(){
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
